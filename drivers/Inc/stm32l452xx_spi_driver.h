@@ -64,7 +64,7 @@ typedef struct
 #define SPI_EVENT_CRC_ERR	4
 
 
-/* INC_STM32L452XX_SPI_DR
+/*     INC_STM32L452XX_SPI_DR
 	 * IRQ Configuration and ISR handling
 	 */
 
@@ -181,6 +181,9 @@ uint8_t SPI_GetFlagStatus(SPI_RegDef_t *pSPI, uint32_t FlagName);
  *  Enable or Disable SPI Peripheral
  */
 void SPI_PeripheralControl(SPI_RegDef_t *pSPIx , uint8_t EnOrDi);
+
+
+￼
 
 /*
  *  Enable or Disable SSI bit in the SPI control Register.

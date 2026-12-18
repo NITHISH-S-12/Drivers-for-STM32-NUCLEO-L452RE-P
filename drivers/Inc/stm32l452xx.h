@@ -79,9 +79,13 @@
 #define USART2_BASE           (APB1PERIPH_BASE + 0x4400UL)
 #define USART3_BASE           (APB1PERIPH_BASE + 0x4800UL)
 #define UART4_BASE            (APB1PERIPH_BASE + 0x4C00UL)
+
+
 #define I2C1_BASE             (APB1PERIPH_BASE + 0x5400UL)
 #define I2C2_BASE             (APB1PERIPH_BASE + 0x5800UL)
 #define I2C3_BASE             (APB1PERIPH_BASE + 0x5C00UL)
+
+
 #define CRS_BASE              (APB1PERIPH_BASE + 0x6000UL)
 #define CAN1_BASE             (APB1PERIPH_BASE + 0x6400UL)
 #define USB_BASE              (APB1PERIPH_BASE + 0x6800UL)
@@ -457,5 +461,181 @@ typedef struct
 #define SPI_SR_FRE					8
 #define SPI_SR_FRLVL				9
 #define SPI_SR_FTLVL				11
+
+
+
+
+
+/*
+ * Peripheral register definition structure for I2C
+ */
+typedef struct
+{
+	__vo uint32_t CR1;
+	__vo uint32_t CR2;
+	__vo uint32_t OAR1;
+	__vo uint32_t OAR2;
+	__vo uint32_t OAR2;
+	__vo uint32_t TIMINGR;
+	__vo uint32_t TIMEOUTR;
+	__vo uint32_t ISR;
+	__vo uint32_t ICR;
+	__vo uint32_t PECR;
+	__vo uint32_t RXDR;
+	__vo uint32_t TXDR;
+}I2C_RegDef_t;
+
+
+
+
+#define I2C1_BASE             (I2C_RegDef_t *)I2C1_BASE
+#define I2C2_BASE   		  (I2C_RegDef_t *)I2C2_BASE
+#define I2C3_BASE    		  (I2C_RegDef_t *)I2C3_BASE
+
+
+
+/*
+ * Clock Enable Macros for I2Cx Peripherals
+ */
+#define I2C1_PCLK_EN() 		(RCC->APB1ENR1) |= (1<<21)
+#define I2C2_PCLK_EN() 		(RCC->APB1ENR1) |= (1<<22)
+#define I2C3_PCLK_EN() 		(RCC->APB1ENR1) |= (1<<23)
+
+
+/*
+ * Bit Position Definition of I2C_CR1 Register
+ */
+#define I2C_CR1_PE                   0
+#define I2C_CR1_TXIE                 1
+#define I2C_CR1_RXIE                 2
+#define I2C_CR1_ADDRIE               3
+#define I2C_CR1_NACKIE               4
+#define I2C_CR1_STOPIE               5
+#define I2C_CR1_TCIE                 6
+#define I2C_CR1_ERRIE                7
+#define I2C_CR1_DNF                  8
+#define I2C_CR1_ANFOFF               12
+#define I2C_CR1_SWRST                13
+#define I2C_CR1_TXDMAEN              14
+#define I2C_CR1_RXDMAEN              15
+#define I2C_CR1_SBC                  16
+#define I2C_CR1_NOSTRETCH            17
+#define I2C_CR1_WUPEN                18
+#define I2C_CR1_GCEN                 19
+#define I2C_CR1_SMBHEN               20
+#define I2C_CR1_SMBDEN               21
+#define I2C_CR1_ALERTEN              22
+#define I2C_CR1_PECEN                23
+
+
+/*
+ * Bit Position Definition of I2C_CR2 Register
+ */
+#define I2C_CR2_SADD                 0
+#define I2C_CR2_RD_WRN               10
+#define I2C_CR2_ADD10                11
+#define I2C_CR2_HEAD10R              12
+#define I2C_CR2_START                13
+#define I2C_CR2_STOP                 14
+#define I2C_CR2_NACK                 15
+#define I2C_CR2_NBYTES               16
+#define I2C_CR2_RELOAD               24
+#define I2C_CR2_AUTOEND              25
+#define I2C_CR2_PECBYTE              26
+
+
+/*
+ * Bit Position Definition of I2C_OAR1 Register
+ */
+#define I2C_OAR1_OA1                 0
+#define I2C_OAR1_OA1MODE             10
+#define I2C_OAR1_OA1EN               15
+
+
+/*
+ * Bit Position Definition of I2C_OAR2 Register
+ */
+    #define I2C_OAR2_OA2                 1
+    #define I2C_OAR2_OA2MSK              8
+    #define I2C_OAR2_OA2EN               15
+
+
+/*
+ * Bit Position Definition of I2C_TIMINGR Register
+ */
+    #define I2C_TIMINGR_SCLL             0
+    #define I2C_TIMINGR_SCLH             8
+    #define I2C_TIMINGR_SDADEL           16
+    #define I2C_TIMINGR_SCLDEL           20
+    #define I2C_TIMINGR_PRESC            28
+
+
+ /*
+  * Bit Position Definition of I2C_TIMEOUTR Register
+  */
+    #define I2C_TIMEOUTR_TIMEOUTA        0
+    #define I2C_TIMEOUTR_TIDLE           12
+    #define I2C_TIMEOUTR_TIMOUTEN        15
+    #define I2C_TIMEOUTR_TIMEOUTB        16
+    #define I2C_TIMEOUTR_TEXTEN          31
+
+
+/*
+ * Bit Position Definition of I2C_ISR Register
+ */
+    #define I2C_ISR_TXE                  0
+    #define I2C_ISR_TXIS                 1
+    #define I2C_ISR_RXNE                 2
+    #define I2C_ISR_ADDR                 3
+    #define I2C_ISR_NACKF                4
+    #define I2C_ISR_STOPF                5
+    #define I2C_ISR_TC                   6
+    #define I2C_ISR_TCR                  7
+    #define I2C_ISR_BERR                 8
+    #define I2C_ISR_ARLO                 9
+    #define I2C_ISR_OVR                  10
+    #define I2C_ISR_PECERR               11
+    #define I2C_ISR_TIMEOUT              12
+    #define I2C_ISR_ALERT                13
+    #define I2C_ISR_BUSY                 15
+    #define I2C_ISR_DIR                  16
+    #define I2C_ISR_ADDCODE              17
+
+
+ /*
+  * Bit Position Definition of I2C_ICR Register
+  */
+    #define I2C_ICR_ADDRCF               3
+    #define I2C_ICR_NACKCF               4
+    #define I2C_ICR_STOPCF               5
+    #define I2C_ICR_BERRCF               8
+    #define I2C_ICR_ARLOCF               9
+    #define I2C_ICR_OVRCF                10
+    #define I2C_ICR_PECCF                11
+    #define I2C_ICR_TIMOUTCF             12
+    #define I2C_ICR_ALERTCF              13
+
+
+/*
+ * Bit Position Definition of I2C_PECR Register
+ */
+    #define I2C_PECR_PEC                 0
+
+
+/*
+ * Bit Position Definition of I2C_RXDR Register
+ */
+    #define I2C_RXDR_RXDATA              0
+
+
+ /*
+  * Bit Position Definition of I2C_TXDR Register
+  */
+    #define I2C_TXDR_TXDATA              0
+
+	#include stm32l452xx_gpio_driver.h
+	#include stm32l452xx_i2c_driver.h
+	#include stm32l452xx_spi_driver.h
+
 
 #endif /* INC_STM32L452XX_H_ */
