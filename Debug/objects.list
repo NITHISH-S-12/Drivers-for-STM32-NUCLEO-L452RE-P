@@ -1,4 +1,4 @@
-"./Src/008spi_cmd_handling.o"
+"./Src/009spi_message_rcv_it.o"
 "./Startup/startup_stm32l452retxp.o"
 "./drivers/Inc/stm32l452xx_i2c_driver.o"
 "./drivers/Src/stm32l452xx_gpio_driver.o"

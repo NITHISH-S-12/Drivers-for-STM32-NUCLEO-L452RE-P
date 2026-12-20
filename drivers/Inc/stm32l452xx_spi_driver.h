@@ -37,6 +37,7 @@ typedef struct
 	SPI_Config_t SPIConfig;
 
 	uint8_t *pTxBuffer;  /*!<To store the app. Tx buffer address>*/
+<<<<<<< HEAD
 	uint8_t *pRxBuffer;	 /*!<To store the app. Rx buffer address>*/
 
 	uint32_t TxLen;	 /*!<To store Tx Len>*/
@@ -44,6 +45,13 @@ typedef struct
 
 	uint8_t  TxState;	 /*!<To store Tx state>*/
 	uint8_t  RxState; 	 /*!<To store Rx state>*/
+=======
+	uint8_t *RxBuffer;	 /*!<To store the app. Rx buffer address>*/
+	uint32_t TxLen;	 /*!<To store Tx Len>*/
+	uint32_t RxLen;	 /*!<To store Rx Len>*/
+	uint8_t  TxState;	 /*!<To store Tx state>*/
+	uint8_t  Rxstate ;	 /*!<To store Rx state>*/
+>>>>>>> ffa7825 (Laptop dec 20)
 }SPI_Handle_t;
 
 
@@ -54,6 +62,7 @@ typedef struct
 #define SPI_BUSY_IN_RX		1
 #define SPI_BUSY_IN_TX		2
 
+<<<<<<< HEAD
 
 /*
  * Possible SPI Application Events
@@ -65,6 +74,11 @@ typedef struct
 
 
 /*     INC_STM32L452XX_SPI_DR
+=======
+#endif
+
+/* INC_STM32L452XX_SPI_DRIVER_H
+>>>>>>> ffa7825 (Laptop dec 20)
 	 * IRQ Configuration and ISR handling
 	 */
 

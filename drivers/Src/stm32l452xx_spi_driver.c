@@ -193,6 +193,13 @@ void SPI_ReceiveData(SPI_RegDef_t *pSPIx, uint8_t *pRxBuffer, uint32_t Len) //Le
 
 }
 
+<<<<<<< HEAD
+=======
+
+
+
+
+>>>>>>> ffa7825 (Laptop dec 20)
 uint8_t SPI_SendDataIT(SPI_Handle_t *pSPIHandle, uint8_t *pTxBuffer, uint32_t Len)
 {
 		uint8_t state = pSPIHandle->TxState;
@@ -217,16 +224,20 @@ uint8_t SPI_ReceiveDataIT(SPI_Handle_t *pSPIHandle, uint8_t *pRxBuffer, uint32_t
 {
 
 
+<<<<<<< HEAD
 	uint8_t state = pSPIHandle->RxState;
+=======
+	uint8_t state = pSPIHandle->Rxstate;
+>>>>>>> ffa7825 (Laptop dec 20)
 	if(state != SPI_BUSY_IN_RX)
 	{
 		//1.Save the Tx buffer address and Len information in some global variables
-		pSPIHandle->pRxBuffer = pRxBuffer;
+		pSPIHandle->RxBuffer = pRxBuffer;
 		pSPIHandle->RxLen = Len;
 
 		//2.  Mark the SPI state as busy in transmission so that
 		//    no other code can take over same SPI peripheral until transmission is over
-		pSPIHandle->RxState = SPI_BUSY_IN_RX;
+		pSPIHandle->Rxstate = SPI_BUSY_IN_RX;
 
 		//3. Enable the TXEIE control bit to get interrupt whenever TXE flag is set in SR
 		pSPIHandle->pSPIx->CR2 |= ( 1 << SPI_CR2_RXNEIE);
@@ -367,6 +378,7 @@ void SPI_IRQHandling(SPI_Handle_t *pHandle)
 	uint8_t temp1, temp2;
 
 	//First check for TXE
+<<<<<<< HEAD
 	temp1 = pHandle->pSPIx->SR & (1 << SPI_SR_TXE);
 	temp2 = pHandle->pSPIx->CR2 & (1 << SPI_CR2_TXE);
 
@@ -535,6 +547,9 @@ void SPI_CloseReception(SPI_Handle_t *pSPIHandle)
 __weak void SPI_ApplicationEventCallback(SPI_Handle_t *pSPIHandle, uint8_t AppEv)
 {
 	//This is a weak implementation. The application may override this function.
+=======
+	temp1 = pHandle->pSPIx->SR;
+>>>>>>> ffa7825 (Laptop dec 20)
 }
 
 
